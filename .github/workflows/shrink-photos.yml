@@ -1,0 +1,56 @@
+# Keeps the site fast when new photos are uploaded through GitHub.
+# Phone cameras make 4-8 MB photos; this shrinks any new or replaced photo in
+# assets/img to the size the page shows it at (file names stay the same), strips
+# camera data such as GPS location, and remakes the icons if tab.png changed.
+# It commits the result back to the same branch, then asks GitHub Pages to
+# republish (a commit made by a workflow doesn't do that by itself). Nothing
+# happens if every photo is already small. See PHOTOS.md.
+name: Shrink new photos
+
+on:
+  push:
+    paths:
+      - "assets/img/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: shrink-photos-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  shrink:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Remake the icons if the logo changed
+        run: python3 tools/make_icons.py
+      - name: Shrink photos
+        run: python3 tools/shrink_photos.py
+      - name: Commit smaller photos
+        id: commit
+        run: |
+          if [ -n "$(git status --porcelain assets/img)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/img
+            git commit -m "Shrink new photos so the site loads fast"
+            git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "All photos are already small."
+          fi
+      - name: Republish the site with the smaller photos
+        if: steps.commit.outputs.pushed == 'true' && github.ref_name == github.event.repository.default_branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" \
+            || echo "Couldn't start a Pages build; the next commit will publish the smaller photos."

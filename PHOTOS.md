@@ -18,8 +18,18 @@ so the site never looks broken.
    drag your renamed photo in, and commit. You can upload many at once.
 4. Refresh the site. The photo is now there.
 
-Tip: keep photos a reasonable size (around 1600 pixels wide is plenty) so the
-site loads fast.
+You don't need to resize anything. Upload photos straight from your phone: a
+few minutes after you commit, a GitHub Action ("Shrink new photos", in
+`.github/workflows/`) shrinks each new photo to the size the page shows it at,
+keeps the same file name, and removes camera data such as the GPS location the
+photo was taken at. You'll see a commit from github-actions saying so. Phone
+photos are 4 to 8 MB each; on the page they need about 0.1 to 0.3 MB, so this
+is what keeps the site fast on phones. (To do the same by hand:
+`python3 tools/shrink_photos.py`.)
+
+Upload `.jpg` photos. (A PNG renamed to `.jpg` is converted for you.) iPhone
+HEIC photos don't show in most browsers: share or export them as JPEG first, or
+set the iPhone camera to "Most Compatible" (Settings > Camera > Formats).
 
 ## Sliding photos (several photos in one spot)
 
@@ -47,9 +57,12 @@ can open up the extra slots.
 There are 83 photo spots. You do not need to fill them all at once. Add the ones
 you have, and the rest stay as labeled placeholders until you do.
 
-The little **browser-tab icon (favicon)** is `tab.png` — put it in `assets/img`
-like the rest, and it shows on every page's tab. (PNG so it can have a
-transparent background; a square image works best.)
+The **logo** is `tab.png` in `assets/img` (a big square PNG with a transparent
+background). The small icons every page uses (browser tab, phone home screen)
+are made from it: `favicon-32.png`, `icon-192.png`, `icon-512.png`,
+`apple-touch-icon.png` and `icon-maskable-512.png`. To change the logo, replace
+`tab.png`; the GitHub Action remakes the icons (or run
+`python3 tools/make_icons.py`). Don't upload the small icon files by hand.
 
 ### Home (`index.html`)
 - `home-hero.jpg` ............ full-width banner at the top
@@ -128,14 +141,14 @@ Members:
 - Joao Pedro de Brito . `pedro.jpg`
 - Lucas Goldberg ...... `lucas.jpg`
 - Lukas Grimminger .... `lukas.jpg`
-- Morgan Donnelly ..... `morgan.png`
-- Zidan Ahmad ......... `zidan.png`
-- Miles McGowan ....... `milesm.png` (not miles.jpg — that's Miles Devine)
-- Ayo Smith ........... `ayo.png`
-- Sahara Maazel ....... `sahara.png`
-- Mar Iborra Gil ...... `mar.png`
-- Desmond Chemweno .... `desmond.png`
-- Julien Geula ........ `julien.png`
+- Morgan Donnelly ..... `morgan.jpg`
+- Zidan Ahmad ......... `zidan.jpg`
+- Miles McGowan ....... `milesm.jpg` (not miles.jpg — that's Miles Devine)
+- Ayo Smith ........... `ayo.jpg`
+- Sahara Maazel ....... `sahara.jpg`
+- Mar Iborra Gil ...... `mar.jpg`
+- Desmond Chemweno .... `desmond.jpg`
+- Julien Geula ........ `julien.jpg`
 
 ## Adding a new event or person later
 
