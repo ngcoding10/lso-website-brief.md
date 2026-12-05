@@ -276,6 +276,10 @@ p { max-width: 64ch; }
     overflow-y: auto; z-index: 120;
   }
   .nav__menu[data-open="true"] { transform: translateX(0); }
+  /* closed, the menu is only moved off-screen: also hide it (after the slide-out) so Tab and
+     screen readers skip its links instead of landing on things nobody can see */
+  .nav__menu { visibility: hidden; transition: transform 0.35s var(--ease), visibility 0s linear 0.35s; }
+  .nav__menu[data-open="true"] { visibility: visible; transition: transform 0.35s var(--ease); }
   .nav__links { flex-direction: column; align-items: flex-start; gap: 1.4rem; font-size: 1.15rem; }
   .nav__links a { font-size: 1.15rem; }
   .nav__cta { margin: 1rem 0 0; }

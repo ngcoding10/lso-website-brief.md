@@ -29,7 +29,10 @@
       if (e.target.closest("a")) setMenu(false);
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") setMenu(false);
+      if (e.key !== "Escape" || toggle.getAttribute("aria-expanded") !== "true") return;
+      var inside = menu.contains(document.activeElement);
+      setMenu(false);
+      if (inside) toggle.focus(); // the menu is about to be hidden: keep focus where the user can see it
     });
     // Reset when resizing back to desktop
     window.addEventListener("resize", function () {
