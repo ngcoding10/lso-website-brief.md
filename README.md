@@ -18,14 +18,21 @@ Pages or Tiiny.host as is.
 | `our-work.html` | Our Work: partner organization cards |
 | `get-involved.html` | Get Involved: three steps to join, contact emails |
 | `our-people.html` | Our People: leadership and members |
+| `404.html` | "Page not found", shown by GitHub Pages for any missing address |
 
 Shared assets:
 
 ```
 assets/
   css/styles.css   Design system and all styles
-  js/main.js       Mobile nav, scroll reveal, i18n scaffold
-  img/             Drop real photos here (see placeholders below)
+  js/main.js       Mobile nav, scroll reveal, languages, photo sliders
+  img/             Photos, the logo (tab.png) and the icons made from it
+tools/
+  shrink_photos.py Shrinks photos to the size the page shows them, strips GPS
+  make_icons.py    Makes the tab / home-screen icons from assets/img/tab.png
+.github/workflows/shrink-photos.yml  Runs both for every photo upload
+manifest.webmanifest  Name and icons when someone adds the site to a home screen
+robots.txt, sitemap.xml  For search engines (add new pages to sitemap.xml)
 .nojekyll          Tells GitHub Pages to serve assets/ untouched
 ```
 
@@ -55,21 +62,26 @@ Direction: **"Clear Civic."** Clean, light, and trustworthy.
 
 ## Photo placeholders
 
-Real photos have not been added yet. Every spot for one is a clearly labeled
-box that shows the exact file name it is waiting for. Drop a photo with that
-name into `assets/img/` and it appears automatically, no code editing needed.
-See **PHOTOS.md** for the step by step guide and the full list of file names.
+Every spot for a photo is a clearly labeled box that shows the exact file name
+it is waiting for. Drop a photo with that name into `assets/img/` and it
+appears automatically, no code editing needed. Photos are shrunk automatically
+after upload (see PHOTOS.md), so a page stays light: keep it that way, since a
+single unshrunk phone photo is 4 to 8 MB. See **PHOTOS.md** for the step by
+step guide and the full list of file names.
 
-## Adding Spanish and Chinese later
+In a slider (`data-slider`), only the first photo's `<img>` uses `src`; the
+others use `data-src` and `main.js` fetches each one just before it slides in.
+Follow that pattern when you add slides (a slide with a plain `src` works too,
+but every such photo downloads as soon as the page opens). Banner photos at
+the top of a page have `fetchpriority="high"` so they load first.
 
-The site is English only today but is structured for an English / Spanish /
-Chinese toggle with no markup rewrite:
+## Languages (English / Español / 中文)
 
-1. Every translatable string carries a `data-i18n="key"` attribute.
-2. `assets/js/main.js` holds an `I18N` dictionary that currently contains only
-   the `en` entry. Fill in the `es` and `zh` objects with the same keys.
-3. The language switcher in the header (EN / ES / 中) enables each button
-   automatically once its dictionary exists, and remembers the choice.
+The pages are written in English in the HTML. Spanish and Chinese translations
+live in the `I18N` object in `assets/js/main.js`, keyed by the English text. The
+header switcher (EN / ES / 中) swaps the text live, sets the page's `lang`, and
+remembers the choice. To fix a translation, find the English line there and edit
+the text after it; any line without a translation simply stays in English.
 
 ## Credits
 
