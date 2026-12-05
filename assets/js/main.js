@@ -314,7 +314,9 @@
      shown on the slot and the photo appears automatically. */
   function hidePhoto(img) { img.style.display = "none"; }
   document.querySelectorAll(".placeholder__img").forEach(function (img) {
-    if (img.complete && img.naturalWidth === 0) hidePhoto(img);
+    // A slider photo waiting for its turn has data-src and no src yet (see the
+    // sliders below); it isn't missing, so don't hide it.
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) hidePhoto(img);
     img.addEventListener("error", function () { hidePhoto(img); });
     img.addEventListener("load", function () { if (img.naturalWidth === 0) hidePhoto(img); });
   });
@@ -337,7 +339,11 @@
      A [data-slider] shows one labeled placeholder at a time and slides
      between them. Works with any number of slides. Controls: prev/next
      arrows, clickable dots, touch swipe, and gentle autoplay that pauses on
-     hover/focus, when off-screen, and when the user prefers reduced motion. */
+     hover/focus, when off-screen, and when the user prefers reduced motion.
+     Only the first photo of a slider has src="..."; the others have
+     data-src="..." and are fetched just before they slide in, so a phone
+     doesn't download every photo on the page at once. (A slide written with
+     a plain src still works; it just loads straight away.) */
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll("[data-slider]").forEach(function (slider, sIndex) {
     var track = slider.querySelector(".slider__track");
@@ -369,8 +375,25 @@
       });
     }
 
-    function go(i) {
+    // Fetch a waiting slide's photo now. (Slides sit side by side off to the
+    // right, so lazy loading alone wouldn't fetch it until it slid into view.)
+    function ensure(i) {
+      var img = slides[(i % slides.length + slides.length) % slides.length].querySelector("img[data-src]");
+      if (img && !img.getAttribute("src")) {
+        img.style.display = "";
+        img.loading = "eager";
+        img.setAttribute("src", img.getAttribute("data-src"));
+      }
+    }
+    // When someone reaches for the controls, fetch the photos either side.
+    function warm() { ensure(index - 1); ensure(index + 1); }
+
+    // `first` is the call that sets the slider up: the next photo then waits
+    // until the slider is on screen (see the observer below).
+    function go(i, first) {
       index = (i % slides.length + slides.length) % slides.length;
+      ensure(index);
+      if (!first) ensure(index + 1);
       track.style.transform = "translateX(" + (-index * 100) + "%)";
       dots.forEach(function (d, di) { d.setAttribute("aria-current", String(di === index)); });
     }
@@ -389,14 +412,14 @@
     if (prevBtn) prevBtn.addEventListener("click", function () { go(index - 1); restart(); });
     if (nextBtn) nextBtn.addEventListener("click", function () { go(index + 1); restart(); });
 
-    slider.addEventListener("mouseenter", stop);
+    slider.addEventListener("mouseenter", function () { stop(); warm(); });
     slider.addEventListener("mouseleave", play);
-    slider.addEventListener("focusin", stop);
+    slider.addEventListener("focusin", function () { stop(); warm(); });
     slider.addEventListener("focusout", play);
 
     // Touch swipe
     var startX = null;
-    track.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; stop(); }, { passive: true });
+    track.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; stop(); warm(); }, { passive: true });
     track.addEventListener("touchend", function (e) {
       if (startX === null) return;
       var dx = e.changedTouches[0].clientX - startX;
@@ -409,14 +432,14 @@
       new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           onScreen = e.isIntersecting;
-          if (onScreen) play(); else stop();
+          if (onScreen) { ensure(index + 1); play(); } else stop();
         });
       }, { threshold: 0.25 }).observe(slider);
     } else {
       onScreen = true; play();
     }
 
-    go(0);
+    go(0, "IntersectionObserver" in window);
   });
 
   /* ---------- Impact numbers count up ---------- */
