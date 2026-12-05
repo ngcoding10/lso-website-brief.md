@@ -53,6 +53,16 @@
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     revealEls.forEach(function (el) { io.observe(el); });
+    // Tab scrolls a control only just into view, which can be too little to start its fade-in:
+    // show it (and any fading section around it) as soon as it has focus, so focus is never invisible
+    document.addEventListener("focusin", function (e) {
+      for (var el = e.target; el && el.nodeType === 1; el = el.parentNode) {
+        if (el.hasAttribute("data-reveal") && !el.classList.contains("is-visible")) {
+          el.classList.add("is-visible");
+          io.unobserve(el);
+        }
+      }
+    });
   } else {
     revealEls.forEach(function (el) { el.classList.add("is-visible"); });
   }
