@@ -358,6 +358,10 @@
         var dot = document.createElement("button");
         dot.type = "button";
         dot.className = "slider__dot";
+        // The dots are a mouse/touch shortcut and sit inside aria-hidden; keyboard
+        // and screen-reader users have the Previous/Next buttons, so keep the dots
+        // out of the Tab order (an aria-hidden area must not contain focusable items).
+        dot.tabIndex = -1;
         dot.setAttribute("aria-label", "Show photo " + (i + 1) + " of " + slides.length);
         dot.addEventListener("click", function () { go(i); restart(); });
         dotsWrap.appendChild(dot);
