@@ -758,3 +758,6 @@ p { max-width: 64ch; }
 @media (prefers-reduced-motion: reduce) {
   .hero [data-load], .hero-banner [data-load] { opacity: 1; transform: none; animation: none; }
 }
+
+/* ---------- 404 page ---------- */
+.notfound-links { list-style: none; display: grid; gap: 0.9rem; margin-top: 2rem; padding: 0; }
