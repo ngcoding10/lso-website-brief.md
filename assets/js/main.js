@@ -12,10 +12,22 @@
   var menu = document.querySelector(".nav__menu");
   var backdrop = document.querySelector(".nav-backdrop");
 
+  var MENU_LABELS = {
+    en: ["Open menu", "Close menu"],
+    es: ["Abrir menú", "Cerrar menú"],
+    zh: ["打开菜单", "关闭菜单"]
+  };
+  function labelToggle() {
+    if (!toggle) return;
+    var labels = MENU_LABELS[document.documentElement.lang] || MENU_LABELS.en;
+    toggle.setAttribute("aria-label", labels[toggle.getAttribute("aria-expanded") === "true" ? 1 : 0]);
+  }
+
   function setMenu(open) {
     if (!toggle || !menu) return;
     toggle.setAttribute("aria-expanded", String(open));
     menu.setAttribute("data-open", String(open));
+    labelToggle();
     if (backdrop) backdrop.setAttribute("data-open", String(open));
     document.body.style.overflow = open ? "hidden" : "";
   }
@@ -281,6 +293,7 @@
   function applyLanguage(lang) {
     var dict = I18N[lang];
     document.documentElement.lang = I18N_HTMLLANG[lang] || "en";
+    labelToggle();
     i18nNodes.forEach(function (item) {
       var original = item.en;
       if (!dict) { item.node.nodeValue = original; return; } // English

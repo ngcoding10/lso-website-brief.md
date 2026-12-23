@@ -265,7 +265,9 @@ p { max-width: 64ch; }
 .nav__toggle[aria-expanded="true"] span::after { transform: translateY(-7px) rotate(-45deg); }
 
 @media (max-width: 860px) {
-  .nav__toggle { display: inline-flex; }
+  /* Sits above the open menu (z-index 120) so its X stays visible and tappable */
+  .nav__toggle { display: inline-flex; flex: none; position: relative; z-index: 130; }
+  .nav__toggle[aria-expanded="true"] { background: var(--white); }
   .nav__menu {
     position: fixed; top: 0; right: 0; bottom: auto; left: auto;
     height: 100vh; height: 100dvh; width: min(82vw, 340px);
