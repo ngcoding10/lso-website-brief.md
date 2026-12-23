@@ -113,7 +113,7 @@ Leadership:
 - Lucas Goldberg ...... `lucas.jpg`
 - Shaw McGrath ........ `shaw.jpg`
 - Raunak Sondhi ....... `raunak.jpg`
-- John Stavropolous ... `john.jpg`
+- John Stavropoulos ... `john.jpg`
 - Oliver Carbery ...... `oliver.jpg`
 
 Members:
