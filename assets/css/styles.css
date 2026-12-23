@@ -572,6 +572,7 @@ p { max-width: 64ch; }
   display: inline-block; margin-top: 0.5rem; font-size: 0.82rem; color: var(--ink-faint);
   text-decoration: none; border-bottom: 1px solid transparent; word-break: break-word;
 }
+.person__email span { white-space: nowrap; } /* narrow cards wrap before the @, not mid-domain */
 .person__email:hover { color: var(--vermilion); border-color: var(--vermilion); }
 
 /* Email chips (Get Involved) */
