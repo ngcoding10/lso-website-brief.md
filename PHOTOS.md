@@ -113,7 +113,6 @@ Leadership:
 - Lucas Goldberg ...... `lucas.jpg`
 - Shaw McGrath ........ `shaw.jpg`
 - Raunak Sondhi ....... `raunak.jpg`
-- John Stavropoulos ... `john.jpg`
 - Oliver Carbery ...... `oliver.jpg`
 
 Members:
@@ -122,7 +121,8 @@ Members:
 - Luca Grimeh ......... `luca.jpg`
 - Dylan Boester ....... `dylan.jpg`
 - Joao Pedro de Brito . `pedro.jpg`
-- Alec Stavropolous ... `alec.jpg`
+- John Stavropoulos ... `john.jpg`
+- Alec Stavropoulos ... `alec.jpg`
 - Zidan Ahmad ......... `zidan.png`
 - Perk Tracy .......... `perk.jpg`
 - Miles McGowan ....... `milesm.png` (not miles.jpg — that's Miles Devine)
