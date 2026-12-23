@@ -567,6 +567,9 @@ p { max-width: 64ch; }
 
 .person__info { padding: 0.9rem 0.5rem 1.2rem; }
 .person h3 { font-size: 1.15rem; }
+.person__name { display: flex; align-items: center; justify-content: center; gap: 0.1rem; }
+.person__org { display: inline-flex; padding: 7px; margin: -7px 0; } /* padding keeps the small logo easy to tap */
+.person__org img { width: 30px; height: 30px; border-radius: 50%; }
 .person__role { color: var(--vermilion); font-weight: 600; font-size: 0.88rem; margin-top: 0.15rem; }
 .person__email {
   display: inline-block; margin-top: 0.5rem; font-size: 0.82rem; color: var(--ink-faint);

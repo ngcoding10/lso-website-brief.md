@@ -44,7 +44,7 @@ can open up the extra slots.
 
 ## The full list of photo names
 
-There are 86 photo spots. You do not need to fill them all at once. Add the ones
+There are 87 photo spots. You do not need to fill them all at once. Add the ones
 you have, and the rest stay as labeled placeholders until you do.
 
 The little **browser-tab icon (favicon)** is `tab.png` — put it in `assets/img`
@@ -86,6 +86,8 @@ are the photos it slides through:
 - Holy Apostles Soup Kitchen (1): `event-holy-apostles.jpg`
 - KidsKnowRights (1): `kkr.jpg`
 - Queens Mutual Aid (1): `qma.jpg`
+- Refuse and Reuse (1): `refuse-and-reuse.png` (their logo; the small one on
+  Jeff Li's card is `refuse-and-reuse-logo.png`)
 
 ### Get Involved (`get-involved.html`)
 - `get-involved-banner.jpg` .. full-width banner at the top
