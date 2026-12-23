@@ -270,12 +270,18 @@ p { max-width: 64ch; }
     position: fixed; top: 0; right: 0; bottom: auto; left: auto;
     height: 100vh; height: 100dvh; width: min(82vw, 340px);
     background: var(--white); border-left: 1px solid var(--line);
-    transform: translateX(100%); transition: transform 0.35s var(--ease);
+    /* Closed: stays inside the screen but clipped away and hidden. Parking it
+       off the right edge made phones scroll sideways and leaked its shadow. */
+    -webkit-clip-path: inset(0 0 0 100%); clip-path: inset(0 0 0 100%); visibility: hidden;
+    transition: clip-path 0.35s var(--ease), visibility 0s linear 0.35s;
     padding: 6rem var(--gutter) 2rem; box-shadow: -30px 0 60px -40px rgba(21,34,50,0.5);
     display: flex; flex-direction: column; align-items: flex-start;
     overflow-y: auto; z-index: 120;
   }
-  .nav__menu[data-open="true"] { transform: translateX(0); }
+  .nav__menu[data-open="true"] {
+    -webkit-clip-path: inset(0 0 0 -60px); clip-path: inset(0 0 0 -60px); visibility: visible;
+    transition: clip-path 0.35s var(--ease), visibility 0s;
+  }
   .nav__links { flex-direction: column; align-items: flex-start; gap: 1.4rem; font-size: 1.15rem; }
   .nav__links a { font-size: 1.15rem; }
   .nav__cta { margin: 1rem 0 0; }
