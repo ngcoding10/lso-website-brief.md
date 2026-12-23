@@ -44,7 +44,7 @@ can open up the extra slots.
 
 ## The full list of photo names
 
-There are 83 photo spots. You do not need to fill them all at once. Add the ones
+There are 86 photo spots. You do not need to fill them all at once. Add the ones
 you have, and the rest stay as labeled placeholders until you do.
 
 The little **browser-tab icon (favicon)** is `tab.png` — put it in `assets/img`
@@ -101,41 +101,44 @@ People photos are named by first name (square photos work best). Where two
 people share a first name, the first letter of the last name is added.
 
 Leadership:
+- Noah Memmi .......... `noah.jpg`
+- Eva Alavez .......... `eva.jpg`
 - Nicolas Gutierrez ... `nicolas.jpg`
 - Shane Davidoff ...... `shane.jpg`
-- Noah Memmi .......... `noah.jpg`
-- Raunak Sondhi ....... `raunak.jpg`
 - Grey Egeth .......... `greye.jpg`
-- Eva Alavez .......... `eva.jpg`
+- Jeff Li ............. `jeff.jpg`
+- Stefan Goldberg ..... `stefan.jpg`
+- Khoren Andrews ...... `khoren.jpg`
+- Liam Koplovitz ...... `liam.jpg`
+- Lucas Goldberg ...... `lucas.jpg`
+- Shaw McGrath ........ `shaw.jpg`
+- Raunak Sondhi ....... `raunak.jpg`
+- John Stavropolous ... `john.jpg`
+- Oliver Carbery ...... `oliver.jpg`
 
 Members:
-- Luca Grimeh ......... `luca.jpg`
-- Ian Massaro ......... `ian.jpg`
-- Dylan Boester ....... `dylan.jpg`
-- Shaw McGrath ........ `shaw.jpg`
-- Oliver Carbery ...... `oliver.jpg`
-- Khoren Andrews ...... `khoren.jpg`
-- Maxfield Pillimer ... `maxfield.jpg`
-- John Stavropolous ... `john.jpg`
-- Alec Stavropolous ... `alec.jpg`
-- Perk Tracy .......... `perk.jpg`
-- Miles Devine ........ `miles.jpg`
-- Grey Zittman ........ `greyz.jpg`
 - Alexandra Dell ...... `alexandra.jpg`
-- James Yang .......... `james.jpg`
-- Henry Amberg ........ `henry.jpg`
-- Sam Weinstein ....... `sam.jpg`
+- Ian Massaro ......... `ian.jpg`
+- Luca Grimeh ......... `luca.jpg`
+- Dylan Boester ....... `dylan.jpg`
 - Joao Pedro de Brito . `pedro.jpg`
-- Lucas Goldberg ...... `lucas.jpg`
-- Lukas Grimminger .... `lukas.jpg`
-- Morgan Donnelly ..... `morgan.png`
+- Alec Stavropolous ... `alec.jpg`
 - Zidan Ahmad ......... `zidan.png`
+- Perk Tracy .......... `perk.jpg`
 - Miles McGowan ....... `milesm.png` (not miles.jpg — that's Miles Devine)
-- Ayo Smith ........... `ayo.png`
 - Sahara Maazel ....... `sahara.png`
-- Mar Iborra Gil ...... `mar.png`
+- James Yang .......... `james.jpg`
+- Miles Devine ........ `miles.jpg`
 - Desmond Chemweno .... `desmond.png`
+- Lukas Grimminger .... `lukas.jpg`
+- Henry Amberg ........ `henry.jpg`
+- Grey Zittman ........ `greyz.jpg`
+- Mar Iborra Gil ...... `mar.png`
+- Maxfield Pillimer ... `maxfield.jpg`
 - Julien Geula ........ `julien.png`
+- Sam Weinstein ....... `sam.jpg`
+- Morgan Donnelly ..... `morgan.png`
+- Ayo Smith ........... `ayo.png`
 
 ## Adding a new event or person later
 
