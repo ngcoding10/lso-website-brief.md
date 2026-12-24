@@ -116,6 +116,7 @@ Leadership:
 - Shaw McGrath ........ `shaw.jpg`
 - Raunak Sondhi ....... `raunak.jpg`
 - Oliver Carbery ...... `oliver.jpg`
+- Grey Zittman ........ `greyz.jpg`
 
 Members:
 - Alexandra Dell ...... `alexandra.jpg`
@@ -134,7 +135,6 @@ Members:
 - Desmond Chemweno .... `desmond.png`
 - Lukas Grimminger .... `lukas.jpg`
 - Henry Amberg ........ `henry.jpg`
-- Grey Zittman ........ `greyz.jpg`
 - Mar Iborra Gil ...... `mar.png`
 - Maxfield Pillimer ... `maxfield.jpg`
 - Julien Geula ........ `julien.png`

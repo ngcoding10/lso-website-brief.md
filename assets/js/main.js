@@ -172,6 +172,7 @@
       "Head of Community Partnerships": "Responsable de Alianzas Comunitarias",
       "Coordinator of Mandarin Communications & Volunteering": "Coordinador de Comunicaciones en Mandarín y Voluntariado",
       "Treasurer": "Tesorero",
+      "Head of Volunteer Recruitment": "Responsable de Reclutamiento de Voluntarios",
       "Head of Events": "Responsable de Eventos"
     },
     zh: {
@@ -270,6 +271,7 @@
       "Head of Community Partnerships": "社区合作负责人",
       "Coordinator of Mandarin Communications & Volunteering": "中文传播与志愿服务协调员",
       "Treasurer": "财务主管",
+      "Head of Volunteer Recruitment": "志愿者招募负责人",
       "Head of Events": "活动负责人"
     }
   };
